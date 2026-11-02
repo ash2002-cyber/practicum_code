@@ -21,6 +21,10 @@ df.duplicated()
 df.info() #prints all the columns and lists the number of non-null values
 print(df.isnull().sum()) #prints the columns with the count of non-null values
 
+#the links below i used to help me with the feature selection part of my project
+#https://pandas.pydata.org/docs/getting_started/intro_tutorials/03_subset_data.html
+#https://pandas.pydata.org/docs/reference/api/pandas.Series.astype.html
+#https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html
 features = ['account_age_days', 'profile_completeness', 'followers_count', 'following_count', 'posts_count', 'is_private', 'is_verified', 'profile_picture', 'profile_banner', 'has_bio', 'has_website', 'has_location']
 print(features) #printing the features selected for the dataset
 
@@ -31,4 +35,9 @@ print(X)
 #setting the target variable as is_fake 
 Y = df['is_fake'].astype(int) #setting the target variable as is_fake and converting it to integer type
 
-print(Y.value_counts()) 
+print(Y.value_counts()) #counting how many true or false values are in the target variable Y(is_fake)
+
+#used the following link to be able to convert true or false to the values 0 and 1, using astype(int), https://www.geeksforgeeks.org/python/map-true-false-to-1-0-in-a-pandas-dataframe/
+#Boolean Encoding the features i have choosen from ym dataset and assigned to the variabke X
+X = df[features].astype(int)
+print("this is working", X)
