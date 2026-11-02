@@ -6,6 +6,7 @@ import string
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
 import seaborn as sns
 import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
 
 #refernce for reading in csv code, https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/
 #reference for encoding line, https://docs.python.org/3/library/csv.html
@@ -41,3 +42,15 @@ print(Y.value_counts()) #counting how many true or false values are in the targe
 #Boolean Encoding the features i have choosen from ym dataset and assigned to the variabke X
 X = df[features].astype(int)
 print("this is working", X)
+
+#train, test and validation split of the features dataset
+#code reference for straify = Y, https://realpython.com/train-test-split-python-data/
+X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.20, random_state=42, stratify=Y) #splitting the dataset into 80% training and 20% testing
+
+#making a copy of my dataset so that any changes made to the data will not affect the original dataset
+#reference: https://www.geeksforgeeks.org/python/python-pandas-dataframe-copy-function/
+features = df[features]
+features_copy = features.copy()
+
+print("Original dataset:", features)
+print("\nCopy of dataset:", features_copy)
