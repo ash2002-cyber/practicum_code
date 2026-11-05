@@ -41,8 +41,8 @@ print(Y.value_counts()) #counting how many true or false values are in the targe
 #used the following link to be able to convert true or false to the values 0 and 1, using astype(int), https://www.geeksforgeeks.org/python/map-true-false-to-1-0-in-a-pandas-dataframe/
 #Boolean Encoding the features i have choosen from ym dataset and assigned to the variabke X
 X = df[features]
-x_booleans = X.select_dtypes(include="bool").columns #using this to find columns containing boolean values
-X[x_booleans] = X[x_booleans].astype(int) #converted only yht columns containing boolean values to int values that being of 0 for false and 1 for true
+x_booleans = X.select_dtypes(include="bool").columns #using this to find columns containing boolean values, used the following resource to complete this, https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.select_dtypes.html
+X[x_booleans] = X[x_booleans].astype(int) #converted only yht columns containing boolean values to int values that being of 0 for false and 1 for true, used the following resource to complete this, https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.astype.html
 print("this is working", X)
 
 #train, test and validation split of the features dataset
@@ -51,7 +51,7 @@ X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.20, random
 
 #making a copy of my dataset so that any changes made to the data will not affect the original dataset
 #reference: https://www.geeksforgeeks.org/python/python-pandas-dataframe-copy-function/
-features = X
+features = X #changed the reference of my features variable to X as I completed the boolean encoding on X. 
 features_copy = features.copy()
 
 print("Original dataset:", features)
