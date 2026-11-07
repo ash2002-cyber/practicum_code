@@ -68,10 +68,13 @@ X_train = scaler.transform(X_train) #applying transform to the traiining dataset
 X_test = scaler.transform(X_test) #applying tranform to the testing dataset
 
 #creating first neural network model, MLP
+#reference, https://realpython.com/python-ai-neural-network/
+#reference, https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPClassifier.html
 print("MLP Neural Network Model")
 nn_fakeprofiles = MLPClassifier(hidden_layer_sizes=(64, 32), max_iter=300, random_state=42, early_stopping=True)
-nn_fakeprofiles.fit(X_train, Y_train)
-print(classification_report(Y_test, nn_fakeprofiles.predict(X_test)))
+nn_fakeprofiles.fit(X_train, Y_train) #training the neural network
+print(classification_report(Y_test, nn_fakeprofiles.predict(X_test))) #classification report showing overall results of the model
+
 
 
 
