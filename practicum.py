@@ -56,9 +56,6 @@ print("Testing dataset is split into 80% training anf 20% testing")
 print(X_train.shape)
 print(X_test.shape) #confirming it is split 80/20
 
-print("Original dataset:", features)
-print("\nCopy of dataset:", features_copy)
-
 #reference for scaler code, https://scikit-learn.org/stable/modules/neural_networks_supervised.html
 #scaling my features dataset as an MLP is sensitive to feature scaling
 scaler = StandardScaler() #creates the scaler
