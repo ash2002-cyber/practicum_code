@@ -12,6 +12,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.neural_network import MLPClassifier
 from sklearn.metrics import classification_report
+from sklearn.metrics import ConfusionMatrixDisplay
+
 
 #refernce for reading in csv code, https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/
 #reference for encoding line, https://docs.python.org/3/library/csv.html
@@ -75,7 +77,11 @@ nn_fakeprofiles = MLPClassifier(hidden_layer_sizes=(64, 32), max_iter=300, rando
 nn_fakeprofiles.fit(X_train, Y_train) #training the neural network
 print(classification_report(Y_test, nn_fakeprofiles.predict(X_test))) #classification report showing overall results of the model
 
-
+#MLP neural network confusion matrix
+Y_pred = nn_fakeprofiles.predict(X_test) #line 77 already trains the model, creating the confusion matrix below and added labels
+ConfusionMatrixDisplay.from_predictions(Y_test, Y_pred, display_labels=["real", "fake"])
+plt.title("MLP neural network confusion matrix")
+plt.show()
 
 
 
