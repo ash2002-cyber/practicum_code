@@ -47,7 +47,7 @@ print("this is working", X)
 
 #train, test and validation split of the features dataset
 #code reference for straify = Y, https://realpython.com/train-test-split-python-data/
-#created 70%training and 30% testing within my dataset. 
+#created 80%training and 20% testing within my dataset. 
 X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.20, random_state=42, stratify=Y) #splitting the dataset into 80% training and 20% testing
 
 print("Testing dataset is split into 80% training anf 20% testing")
@@ -61,3 +61,8 @@ features_copy = features.copy()
 
 print("Original dataset:", features)
 print("\nCopy of dataset:", features_copy)
+
+#first neural network model
+#start of neural network
+#code adapted from https://realpython.com/python-ai-neural-network/
+nn_features = MLPClassifier(hidden_layer_sizes=(64, 32), max_iter=300, random_state=42, early_stopping=True)
