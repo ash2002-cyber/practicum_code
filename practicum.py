@@ -1,4 +1,6 @@
 #list of imports and downloads below.
+from tkinter import _test
+
 import pandas as pd
 import numpy as np
 import re
@@ -8,6 +10,8 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
+from sklearn.neural_network import MLPClassifier
+from sklearn.metrics import classification_report
 
 #refernce for reading in csv code, https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/
 #reference for encoding line, https://docs.python.org/3/library/csv.html
@@ -62,4 +66,12 @@ scaler = StandardScaler() #creates the scaler
 scaler.fit(X_train) #fitting only the training dataset, mean and standard deviation are calculated on this line of my code
 X_train = scaler.transform(X_train) #applying transform to the traiining dataset
 X_test = scaler.transform(X_test) #applying tranform to the testing dataset
+
+#creating first neural network model, MLP
+nn_fakeprofiles = MLPClassifier(hidden_layer_sizes=(64, 32), max_iter=300, random_state=42, early_stopping=True)
+nn_fakeprofiles.fit(X_train, Y_train)
+print(classification_report(Y_test, nn_fakeprofiles.predict(X_test)))
+
+
+
 
