@@ -7,6 +7,7 @@ from sklearn.preprocessing import MinMaxScaler, StandardScaler
 import seaborn as sns
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
 
 #refernce for reading in csv code, https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/
 #reference for encoding line, https://docs.python.org/3/library/csv.html
@@ -62,7 +63,5 @@ features_copy = features.copy()
 print("Original dataset:", features)
 print("\nCopy of dataset:", features_copy)
 
-#first neural network model
-#start of neural network
-#code adapted from https://realpython.com/python-ai-neural-network/
-nn_features = MLPClassifier(hidden_layer_sizes=(64, 32), max_iter=300, random_state=42, early_stopping=True)
+#scaling my features dataset as an MLP is sensitive to feature scaling
+
