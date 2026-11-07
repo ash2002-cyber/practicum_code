@@ -15,6 +15,8 @@ from sklearn.metrics import classification_report
 from sklearn.metrics import ConfusionMatrixDisplay
 from sklearn.metrics import confusion_matrix
 from sklearn.datasets import make_classification
+from joblib import dump
+from pathlib import Path
 
 
 #refernce for reading in csv code, https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/
@@ -96,3 +98,11 @@ tn, fp, fn, tp = confusion_matrix(Y_test, Y_pred).ravel().tolist()
 print("True Negatives:", tn, "False Positives:", fp, "False Negatives:", fn, "True Positives:", tp)
 fpr = fp / (fp + tn)
 print(f"False Positive Rate: {fpr:.2f}")
+
+#trying to find out the soze of my MLP neural network model 
+#adapted from https://codemia.io/knowledge-hub/path/sklearn_dumping_model_using_joblib_dumps_multiple_files_which_one_is_the_correct_model
+dump(nn_fakeprofiles, 'mlp_fakeprofiles_model.joblib') #saving the model to a file using joblib
+#adapted from https://www.digitalocean.com/community/tutorials/how-to-get-file-size-in-python
+file_path = Path('mlp_fakeprofiles_model.joblib') #finding the file path of my model
+file_size = file_path.stat().st_size # file size in bytes
+print(f"The file size is: {file_size} bytes") #finding the actual size of my MLP neural network model
