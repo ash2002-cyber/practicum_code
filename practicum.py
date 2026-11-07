@@ -47,7 +47,12 @@ print("this is working", X)
 
 #train, test and validation split of the features dataset
 #code reference for straify = Y, https://realpython.com/train-test-split-python-data/
+#created 70%training and 30% testing within my dataset. 
 X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.20, random_state=42, stratify=Y) #splitting the dataset into 80% training and 20% testing
+
+print("Testing dataset is split into 80% training anf 20% testing")
+print(X_train.shape)
+print(X_test.shape) #confirming it is split 80/20
 
 #making a copy of my dataset so that any changes made to the data will not affect the original dataset
 #reference: https://www.geeksforgeeks.org/python/python-pandas-dataframe-copy-function/
