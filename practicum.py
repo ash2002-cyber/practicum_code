@@ -5,7 +5,7 @@ import pandas as pd
 import numpy as np
 import re
 import string
-from sklearn.preprocessing import MinMaxScaler, StandardScaler
+from sklearn.preprocessing import MinMaxScaler
 import seaborn as sns
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
@@ -13,6 +13,8 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.neural_network import MLPClassifier
 from sklearn.metrics import classification_report
 from sklearn.metrics import ConfusionMatrixDisplay
+from sklearn.metrics import confusion_matrix
+from sklearn.datasets import make_classification
 
 
 #refernce for reading in csv code, https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/
@@ -84,5 +86,8 @@ ConfusionMatrixDisplay.from_predictions(Y_test, Y_pred, display_labels=["real", 
 plt.title("MLP neural network confusion matrix")
 plt.show()
 
-
-
+#MLP neural network normalised confusion matrix
+#adapted from https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
+ConfusionMatrixDisplay.from_predictions(Y_test, Y_pred, display_labels=["real", "fake"], normalize="true")
+plt.title("MLP neural network normalised confusion matrix")
+plt.show()
