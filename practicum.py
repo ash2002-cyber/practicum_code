@@ -63,5 +63,9 @@ features_copy = features.copy()
 print("Original dataset:", features)
 print("\nCopy of dataset:", features_copy)
 
+#reference for scaler code, https://scikit-learn.org/stable/modules/neural_networks_supervised.html
 #scaling my features dataset as an MLP is sensitive to feature scaling
-
+scaler = StandardScaler() 
+scaler.fit(X_train) #fitting only the training dataset
+X_train = scaler.transform(X_train) #applying transform to the traiining dataset
+X_test = scaler.transform(X_test) #applying tranform to the testing dataset
