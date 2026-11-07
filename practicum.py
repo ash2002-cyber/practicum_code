@@ -78,6 +78,7 @@ nn_fakeprofiles.fit(X_train, Y_train) #training the neural network
 print(classification_report(Y_test, nn_fakeprofiles.predict(X_test))) #classification report showing overall results of the model
 
 #MLP neural network confusion matrix
+#adapted from https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ConfusionMatrixDisplay.html#sklearn.metrics.ConfusionMatrixDisplay.from_predictions
 Y_pred = nn_fakeprofiles.predict(X_test) #line 77 already trains the model, creating the confusion matrix below and added labels
 ConfusionMatrixDisplay.from_predictions(Y_test, Y_pred, display_labels=["real", "fake"])
 plt.title("MLP neural network confusion matrix")
