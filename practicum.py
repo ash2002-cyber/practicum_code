@@ -17,6 +17,8 @@ from sklearn.metrics import confusion_matrix
 from sklearn.datasets import make_classification
 from joblib import dump
 from pathlib import Path
+import time
+import psutil
 
 
 #refernce for reading in csv code, https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/
@@ -106,3 +108,18 @@ dump(nn_fakeprofiles, 'mlp_fakeprofiles_model.joblib') #saving the model to a fi
 file_path = Path('mlp_fakeprofiles_model.joblib') #finding the file path of my model
 file_size = file_path.stat().st_size # file size in bytes
 print(f"The file size is: {file_size} bytes") #finding the actual size of my MLP neural network model
+
+#measuring the latency of my MLP neural network model
+#adapted from https://younsess-elbrag.medium.com/measuring-neural-network-performance-latency-and-throughput-on-gpu-5d54657871f0
+process = psutil.Process()
+
+start_time = time.time() #start time of the model, monitoring this before making a prediction
+predictions = nn_fakeprofiles.predict(X_test) #making predictions on the test set
+end_time = time.time() #end time of the model, monitoring this after making a prediction
+
+
+latency = end_time - start_time #working how long it took to process the profiles  
+print(f"Latency:", latency) 
+
+
+
