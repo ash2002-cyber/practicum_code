@@ -87,14 +87,12 @@ plt.title("MLP neural network confusion matrix")
 plt.show()
 
 #MLP neural network normalised confusion matrix
-#adapted from https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
-#ConfusionMatrixDisplay.from_predictions(Y_test, Y_pred, display_labels=["real", "fake"], normalize="true")
-#plt.title("MLP neural network normalised confusion matrix")
-#plt.show()
-
-#another way to do normalisation of my confusion matrix 
+#also getting the false positive rate from the confusion matrix
 #i prefer this way as the values are easier to read as they are directly beside their headings
 #adapted from https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
+#adapted from https://www.geeksforgeeks.org/machine-learning/false-positive-rate/
 tn, fp, fn, tp = confusion_matrix(Y_test, Y_pred).ravel().tolist()
 (tn, fp, fn, tp)
 print("True Negatives:", tn, "False Positives:", fp, "False Negatives:", fn, "True Positives:", tp)
+fpr = fp / (fp + tn)
+print(f"False Positive Rate: {fpr:.2f}")
