@@ -19,6 +19,9 @@ from joblib import dump
 from pathlib import Path
 import time
 import psutil
+import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers, Model 
 
 
 #refernce for reading in csv code, https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/
@@ -121,5 +124,17 @@ end_time = time.time() #end time of the model, monitoring this after making a pr
 latency = end_time - start_time #working how long it took to process the profiles  
 print(f"Latency:", latency) 
 
+#starting autoencoder neural network model
+print("Autoencoder Neural Network Model")
+#adapted from https://www.tensorflow.org/tutorials/generative/autoencoder
+
+#reference from https://pandas.pydata.org/docs/reference/api/pandas.Series.to_numpy.html
+train_labels = (Y_train == 0).to_numpy()  #labels for real profiles and changes it to an array
+
+X_train_labels = X_train[train_labels] #selecting real profiles 
+
+#reference from https://docs.python.org/3/builtins/functions.html#len
+#reference from https://docs.python.org/3/tutorial/datastructures.html
+print("Real profile data for training autoencoder neural network model:", len(X_train_labels)) #len is counting the number of real profiles im using to train the model
 
 
