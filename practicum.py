@@ -137,4 +137,23 @@ X_train_labels = X_train[train_labels] #selecting real profiles
 #reference from https://docs.python.org/3/tutorial/datastructures.html
 print("Real profile data for training autoencoder neural network model:", len(X_train_labels)) #len is counting the number of real profiles im using to train the model
 
+#adapted from, https://faroit.com/keras-docs/2.1.2/getting-started/functional-api-guide/
+inputs = keras.Input(shape=(12,))
+#adapted from, https://faroit.com/keras-docs/2.1.2/getting-started/functional-api-guide/
+#adapted from, https://blog.keras.io/building-autoencoders-in-keras.html
+encoded = layers.Dense(8, activation='relu')(inputs)
+
+encoded = layers.Dense(4, activation='relu')(encoded)
+
+decoded = layers.Dense(8, activation='relu')(encoded)
+#adapted from, https://keras.io/api/layers/activations/
+decoded = layers.Dense(12, activation='linear')(decoded)
+
+#adapted from, https://keras.io/guides/functional_api/
+aenn_model = keras.Model(inputs=inputs, outputs=decoded)
+
+aenn_model.summary()
+#adapted from, https://keras.io/api/models/model_training_apis/
+aenn_model.compile(optimizer='adam', loss='mse') 
+history = aenn_model.fit(X_train_labels, X_train_labels, batch_size=32, epochs=20, validation_split=0.2, shuffle=True) #training the autoencoder neural network model
 
