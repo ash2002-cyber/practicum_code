@@ -158,7 +158,7 @@ aenn_model = keras.Model(inputs=inputs, outputs=decoded) #creating my autoencode
 aenn_model.summary() #displaying my model 
 #adapted from, https://keras.io/api/models/model_training_apis/
 aenn_model.compile(optimizer='adam', loss='mse') #training the model using adam optimiser and mse mean squared error 
-history = aenn_model.fit(X_train_labels, X_train_labels, batch_size=32, epochs=20, validation_split=(X_real_profiles_values, X_real_profiles_values), shuffle=True) #training the autoencoder neural network model
+history = aenn_model.fit(X_train_labels, X_train_labels, batch_size=32, epochs=20, validation_data=(X_real_profiles_values, X_real_profiles_values), shuffle=True) #training the autoencoder neural network model
 
 reconstruction = aenn_model.predict(X_train_labels) #making predictions on the training dataset
 
@@ -172,4 +172,8 @@ X_train_labels = X_train[train_labels] #selecting the real profiles
 #adapted from https://keras.io/api/models/model_training_apis/
 X_real_profiles_train, X_real_profiles_values = train_test_split(X_train_labels, test_size=0.2, random_state=42) #splitting the real profiles into 80% training and 20% testing
 
+#adapted from, https://www.tensorflow.org/tutorials/generative/autoencoder#third_example_anomaly_detection
+values_reconstruction = aenn_model.predict(X_real_profiles_values) #making predictions on the testing dataset
+
+values_mse = np.mean(np.power(X_real_profiles_values - values_reconstruction, 2), axis=1) #calculating the mean squared error for the testing dataset
 
