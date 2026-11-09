@@ -156,15 +156,6 @@ decoded = layers.Dense(12, activation='linear')(decoded) #12 features being reco
 aenn_model = keras.Model(inputs=inputs, outputs=decoded) #creating my autoencoder neural network by connecting the inputs and outputs
 
 aenn_model.summary() #displaying my model 
-#adapted from, https://keras.io/api/models/model_training_apis/
-aenn_model.compile(optimizer='adam', loss='mse') #training the model using adam optimiser and mse mean squared error 
-history = aenn_model.fit(X_train_labels, X_train_labels, batch_size=32, epochs=20, validation_data=(X_real_profiles_values, X_real_profiles_values), shuffle=True) #training the autoencoder neural network model
-
-reconstruction = aenn_model.predict(X_train_labels) #making predictions on the training dataset
-
-train_mse = np.mean(np.power(X_train_labels - reconstruction, 2), axis=1) #calculating the mean squared error for the training dataset
-
-print("reconstruction errors:", np.mean(train_mse)) #printing the mean of the reconstruction errors for the training dataset
 
 #autoencoder neural network model split for testing and training profiles
 #adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html
@@ -172,8 +163,40 @@ X_train_labels = X_train[train_labels] #selecting the real profiles
 #adapted from https://keras.io/api/models/model_training_apis/
 X_real_profiles_train, X_real_profiles_values = train_test_split(X_train_labels, test_size=0.2, random_state=42) #splitting the real profiles into 80% training and 20% testing
 
+#adapted from, https://keras.io/api/models/model_training_apis/
+aenn_model.compile(optimizer='adam', loss='mse') #training the model using adam optimiser and mse mean squared error 
+history = aenn_model.fit(X_real_profiles_train, X_real_profiles_train, batch_size=32, epochs=20, validation_data=(X_real_profiles_values, X_real_profiles_values), shuffle=True) #training the autoencoder neural network model
+
+reconstruction = aenn_model.predict(X_real_profiles_train) #making predictions on the training dataset
+
+train_mse = np.mean(np.power(X_real_profiles_train - reconstruction, 2), axis=1) #calculating the mean squared error for the training dataset
+
+print("reconstruction errors:", np.mean(train_mse)) #printing the mean of the reconstruction errors for the training dataset
+
 #adapted from, https://www.tensorflow.org/tutorials/generative/autoencoder#third_example_anomaly_detection
 values_reconstruction = aenn_model.predict(X_real_profiles_values) #making predictions on the testing dataset
 
 values_mse = np.mean(np.power(X_real_profiles_values - values_reconstruction, 2), axis=1) #calculating the mean squared error for the testing dataset
 
+#calculate the threshold of the autoencoder neural network at 95th percentile 
+#adapted from, https://numpy.org/devdocs//reference/generated/numpy.percentile.html
+threshold = np.percentile(values_mse, 95)
+#print threshold
+print("threshold for autoencoder neural network:", threshold)
+
+#adapted from, https://www.tensorflow.org/tutorials/generative/autoencoder#third_example_anomaly_detection
+#test profiles using the trained autoencodeer 
+test_reconstruction = aenn_model.predict(X_test)
+
+#mean squared reconstruction error calculated below for every test profile
+#adapted from, https://www.tensorflow.org/tutorials/generative/autoencoder#third_example_anomaly_detection
+test_loss = tf.keras.losses.mse(test_reconstruction, X_test)
+
+#using anomaly threshold i am classifiying profiles as real or fake
+#adapted from, https://www.tensorflow.org/tutorials/generative/autoencoder#third_example_anomaly_detection
+aenn_predictions = tf.cast(test_loss > threshold, tf.int32).numpy() #profile deemed as fake when the threshold is exceeded
+
+#autoencoder confusion matrix 
+#adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
+aenn_confusionMatrix = confusion_matrix(Y_test, aenn_predictions) #creating a confusion matrix using profile labels and my autoencoder models predictions
+print("autoencoder confusion matrix:", aenn_confusionMatrix)
