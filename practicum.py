@@ -133,6 +133,9 @@ train_labels = (Y_train == 0).to_numpy()  #labels for real profiles and changes 
 
 X_train_labels = X_train[train_labels] #selecting real profiles 
 
+#real profiles training and testing 
+X_real_profiles_train, X_real_profiles_values = train_test_split(X_train_labels, test_size=0.2, random_state=42) #splitting the real profiles into 80% training and 20% testing
+
 #reference from https://docs.python.org/3/builtins/functions.html#len
 #reference from https://docs.python.org/3/tutorial/datastructures.html
 print("Real profile data for training autoencoder neural network model:", len(X_train_labels)) #len is counting the number of real profiles im using to train the model
@@ -155,7 +158,7 @@ aenn_model = keras.Model(inputs=inputs, outputs=decoded) #creating my autoencode
 aenn_model.summary() #displaying my model 
 #adapted from, https://keras.io/api/models/model_training_apis/
 aenn_model.compile(optimizer='adam', loss='mse') #training the model using adam optimiser and mse mean squared error 
-history = aenn_model.fit(X_train_labels, X_train_labels, batch_size=32, epochs=20, validation_split=0.2, shuffle=True) #training the autoencoder neural network model
+history = aenn_model.fit(X_train_labels, X_train_labels, batch_size=32, epochs=20, validation_split=(X_real_profiles_values, X_real_profiles_values), shuffle=True) #training the autoencoder neural network model
 
 reconstruction = aenn_model.predict(X_train_labels) #making predictions on the training dataset
 
@@ -166,6 +169,7 @@ print("reconstruction errors:", np.mean(train_mse)) #printing the mean of the re
 #autoencoder neural network model split for testing and training profiles
 #adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html
 X_train_labels = X_train[train_labels] #selecting the real profiles
+#adapted from https://keras.io/api/models/model_training_apis/
+X_real_profiles_train, X_real_profiles_values = train_test_split(X_train_labels, test_size=0.2, random_state=42) #splitting the real profiles into 80% training and 20% testing
 
-X_real_profiles_train, X_real_profiles_test = train_test_split(X_train_labels, test_size=0.2, random_state=42) #splitting the real profiles into 80% training and 20% testing
 
