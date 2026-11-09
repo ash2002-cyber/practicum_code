@@ -204,3 +204,9 @@ print("autoencoder confusion matrix:", aenn_confusionMatrix)
 #adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html
 #printing the accuracy of my autoencoder neural network by the F1 score, recall, and percision 
 print("classification report for autoencoder neural network:", classification_report(Y_test, aenn_predictions))
+
+#adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
+tn, fp, fn, tp = aenn_confusionMatrix.ravel()
+#calculating false positive rate
+aenn_fpr = fp / (fp + tn)
+print("autoencoder neural network false positive rate:", aenn_fpr)
