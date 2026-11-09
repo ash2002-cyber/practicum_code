@@ -138,22 +138,27 @@ X_train_labels = X_train[train_labels] #selecting real profiles
 print("Real profile data for training autoencoder neural network model:", len(X_train_labels)) #len is counting the number of real profiles im using to train the model
 
 #adapted from, https://faroit.com/keras-docs/2.1.2/getting-started/functional-api-guide/
-inputs = keras.Input(shape=(12,))
+inputs = keras.Input(shape=(12,)) #input layer for 12 features i selected
 #adapted from, https://faroit.com/keras-docs/2.1.2/getting-started/functional-api-guide/
 #adapted from, https://blog.keras.io/building-autoencoders-in-keras.html
-encoded = layers.Dense(8, activation='relu')(inputs)
+encoded = layers.Dense(8, activation='relu')(inputs) #8 neurons compressing the data
 
-encoded = layers.Dense(4, activation='relu')(encoded)
+encoded = layers.Dense(4, activation='relu')(encoded) #4 neurons compressing the data 
 
-decoded = layers.Dense(8, activation='relu')(encoded)
+decoded = layers.Dense(8, activation='relu')(encoded) #8 neurons reconstructing the data 
 #adapted from, https://keras.io/api/layers/activations/
-decoded = layers.Dense(12, activation='linear')(decoded)
+decoded = layers.Dense(12, activation='linear')(decoded) #12 features being reconstructed using linear activation  
 
 #adapted from, https://keras.io/guides/functional_api/
-aenn_model = keras.Model(inputs=inputs, outputs=decoded)
+aenn_model = keras.Model(inputs=inputs, outputs=decoded) #creating my autoencoder neural network by connecting the inputs and outputs
 
-aenn_model.summary()
+aenn_model.summary() #displaying my model 
 #adapted from, https://keras.io/api/models/model_training_apis/
-aenn_model.compile(optimizer='adam', loss='mse') 
+aenn_model.compile(optimizer='adam', loss='mse') #training the model using adam optimiser and mse mean squared error 
 history = aenn_model.fit(X_train_labels, X_train_labels, batch_size=32, epochs=20, validation_split=0.2, shuffle=True) #training the autoencoder neural network model
 
+reconstruction = aenn_model.predict(X_train_labels) #making predictions on the training dataset
+
+train_mse = np.mean(np.power(X_train_labels - reconstruction, 2), axis=1) #calculating the mean squared error for the training dataset
+
+print("reconstruction errors:", np.mean(train_mse)) #printing the mean of the reconstruction errors for the training dataset
