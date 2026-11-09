@@ -162,3 +162,10 @@ reconstruction = aenn_model.predict(X_train_labels) #making predictions on the t
 train_mse = np.mean(np.power(X_train_labels - reconstruction, 2), axis=1) #calculating the mean squared error for the training dataset
 
 print("reconstruction errors:", np.mean(train_mse)) #printing the mean of the reconstruction errors for the training dataset
+
+#autoencoder neural network model split for testing and training profiles
+#adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html
+X_train_labels = X_train[train_labels] #selecting the real profiles
+
+X_real_profiles_train, X_real_profiles_test = train_test_split(X_train_labels, test_size=0.2, random_state=42) #splitting the real profiles into 80% training and 20% testing
+
