@@ -211,12 +211,10 @@ tn, fp, fn, tp = aenn_confusionMatrix.ravel()
 aenn_fpr = fp / (fp + tn)
 print("autoencoder neural network false positive rate:", aenn_fpr)
 
-#adapted from, https://keras.io/api/models/model_saving_apis/model_saving_and_loading/#save-method
-#saving my autoencoder neural network model
-aenn_model.save("autoencoder.keras")
-
-#saving threshold used to make fake profile identifications and to be able to make classifications in the future
-#threshold, https://www.tensorflow.org/tutorials/generative/autoencoder
+#trying to find out the size of my autoencoder neural network model 
 #adapted from, https://numpy.org/devdocs/reference/generated/numpy.save.html
-np.save("autoencoder_threshold.npy", threshold)
-
+aenn_model.save("autoencoder_nn_model.keras")
+#adapted from https://www.digitalocean.com/community/tutorials/how-to-get-file-size-in-python
+file_path = Path('autoencoder_nn_model.keras')
+file_size = file_path.stat().st_size
+print(f"autoencoder file size: {file_size} bytes")
