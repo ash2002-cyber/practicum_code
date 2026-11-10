@@ -167,7 +167,7 @@ X_real_profiles_train, X_real_profiles_values = train_test_split(X_train_labels,
 aenn_model.compile(optimizer='adam', loss='mse') #training the model using adam optimiser and mse mean squared error 
 history = aenn_model.fit(X_real_profiles_train, X_real_profiles_train, batch_size=32, epochs=20, validation_data=(X_real_profiles_values, X_real_profiles_values), shuffle=True) #training the autoencoder neural network model
 
-reconstruction = aenn_model.predict(X_real_profiles_train) #making predictions on the training dataset
+reconstruction = aenn_model.predict(X_real_profiles_train) #making predictions on the training dataset by reconstructing test profiles
 
 train_mse = np.mean(np.power(X_real_profiles_train - reconstruction, 2), axis=1) #calculating the mean squared error for the training dataset
 
@@ -184,6 +184,12 @@ threshold = np.percentile(values_mse, 95)
 #print threshold
 print("threshold for autoencoder neural network:", threshold)
 
+#measuring latency
+#adapted from, https://younsess-elbrag.medium.com/measuring-neural-network-performance-latency-and-throughput-on-gpu-5d54657871f0
+#adspted from, https://docs.python.org/3/library/time.html
+#reference, https://docs.python.org/3/library/timeit.html
+start_time = time.time() #time recording before training model 
+
 #adapted from, https://www.tensorflow.org/tutorials/generative/autoencoder#third_example_anomaly_detection
 #test profiles using the trained autoencodeer 
 test_reconstruction = aenn_model.predict(X_test)
@@ -195,6 +201,12 @@ test_loss = tf.keras.losses.mse(test_reconstruction, X_test)
 #using anomaly threshold i am classifiying profiles as real or fake
 #adapted from, https://www.tensorflow.org/tutorials/generative/autoencoder#third_example_anomaly_detection
 aenn_predictions = tf.cast(test_loss > threshold, tf.int32).numpy() #profile deemed as fake when the threshold is exceeded
+
+end_time = time.time() #time recorded for after making predictions
+
+latency = end_time - start_time #meausirng time taken to run model
+
+print("autoencoder neural network model latency:", latency)
 
 #autoencoder confusion matrix 
 #adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
@@ -218,3 +230,4 @@ aenn_model.save("autoencoder_nn_model.keras")
 file_path = Path('autoencoder_nn_model.keras')
 file_size = file_path.stat().st_size
 print(f"autoencoder file size: {file_size} bytes")
+
