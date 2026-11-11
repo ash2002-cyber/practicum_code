@@ -232,9 +232,12 @@ print("autoencoder neural network model latency:", latency)
 #autoencoder confusion matrix 
 #adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
 aenn_confusionMatrix = confusion_matrix(Y_test, aenn_predictions) #creating a confusion matrix using profile labels and my autoencoder models predictions
-print("autoencoder confusion matrix:", aenn_confusionMatrix)
+#adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ConfusionMatrixDisplay.html
+ConfusionMatrixDisplay.from_predictions(Y_test, aenn_predictions, display_labels=["real", "fake"])
 plt.title("autoencoder neural network model confusion matrix:")
 plt.show()
+print("autoencoder confusion matrix:", aenn_confusionMatrix)
+
 
 #adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html
 #printing the accuracy of my autoencoder neural network by the F1 score, recall, and percision 
