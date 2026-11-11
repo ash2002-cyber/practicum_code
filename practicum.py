@@ -266,3 +266,22 @@ print("deep neural network (DNN) model:")
 #reference, https://keras.io/api/layers/core_layers/dense/
 #reference, https://keras.io/api/layers/activations/
 dnn_model = keras.Sequential([layers.Input(shape=(12,)), layers.Dense(128, activation="relu"), layers.Dense(64, activation="relu"), layers.Dense(32, activation="relu"), layers.Dense(1, activation="sigmoid")])
+
+dnn_model.summary() #displaying model arch
+
+#compile dnn model 
+#adapted from, https://keras.io/api/models/model_training_apis/
+dnn_model.compile(optimiser="adam", loss="binary_crossentropy", metrics=["accuracy"])
+
+#timing how long it takes to train dnn model
+#reference, https://realpython.com/python-timer/
+start_time = time.time()
+
+#adapted from, https://keras.io/api/models/model_training_apis/
+dnn_history = dnn_model.fit(X_train, Y_train, epochs=20, batch_size=32, validation_split=0.2, verbose=1)
+
+end_time = time.time() #stopping timer measuring training time 
+
+dnn_training_time = end_time - start_time #calculating training time
+
+print("deep neural network model training time: ", dnn_training_time)
