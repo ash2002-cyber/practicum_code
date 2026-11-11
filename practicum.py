@@ -257,3 +257,12 @@ file_path = Path('autoencoder_nn_model.keras')
 file_size = file_path.stat().st_size
 print(f"autoencoder file size: {file_size} bytes")
 
+#deep neural network (DNN) model
+print("deep neural network (DNN) model:")
+
+#creating my dnn model 
+#reference, https://keras.io/guides/sequential_model/
+#reference, https://keras.io/api/models/sequential/
+#reference, https://keras.io/api/layers/core_layers/dense/
+#reference, https://keras.io/api/layers/activations/
+dnn_model = keras.Sequential([layers.Input(shape=(12,)), layers.Dense(128, activation="relu"), layers.Dense(64, activation="relu"), layers.Dense(32, activation="relu"), layers.Dense(1, activation="sigmoid")])
