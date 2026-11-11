@@ -177,8 +177,17 @@ X_real_profiles_train, X_real_profiles_values = train_test_split(X_train_labels,
 
 #adapted from, https://keras.io/api/models/model_training_apis/
 aenn_model.compile(optimizer='adam', loss='mse') #training the model using adam optimiser and mse mean squared error 
+
+##measuring the autoencoder neural network models training time
+#reference, https://docs.python.org/3/library/time.html
+#reference, https://docs.python.org/3/library/timeit.html
+start_time = time.time() #timing how long it takes to train the autoencodeer neural network
+
 history = aenn_model.fit(X_real_profiles_train, X_real_profiles_train, batch_size=32, epochs=20, validation_data=(X_real_profiles_values, X_real_profiles_values), shuffle=True) #training the autoencoder neural network model
 
+end_time = time.time() #stopping the timer for training my autoencoder neural network model
+aenn_model_training_time = end_time - start_time
+print("autoencoder neural network training time:", aenn_model_training_time)
 reconstruction = aenn_model.predict(X_real_profiles_train) #making predictions on the training dataset by reconstructing test profiles
 
 train_mse = np.mean(np.power(X_real_profiles_train - reconstruction, 2), axis=1) #calculating the mean squared error for the training dataset
