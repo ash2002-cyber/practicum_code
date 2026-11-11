@@ -271,7 +271,7 @@ dnn_model.summary() #displaying model arch
 
 #compile dnn model 
 #adapted from, https://keras.io/api/models/model_training_apis/
-dnn_model.compile(optimiser="adam", loss="binary_crossentropy", metrics=["accuracy"])
+dnn_model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
 
 #timing how long it takes to train dnn model
 #reference, https://realpython.com/python-timer/
