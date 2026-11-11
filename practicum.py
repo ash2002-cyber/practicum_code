@@ -83,8 +83,20 @@ X_test = scaler.transform(X_test) #applying tranform to the testing dataset
 #reference, https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPClassifier.html
 print("MLP Neural Network Model")
 nn_fakeprofiles = MLPClassifier(hidden_layer_sizes=(64, 32), max_iter=300, random_state=42, early_stopping=True)
+
+#measuring the models training time
+#reference, https://docs.python.org/3/library/time.html
+#reference, https://docs.python.org/3/library/timeit.html
+start_time = time.time() #starting timer before my mlp neural network runs
+
 nn_fakeprofiles.fit(X_train, Y_train) #training the neural network
+
+end_time = time.time() #ending timer so i can tell how long it takes to run mlp neural network
+mlp_nn_training_time = end_time - start_time #allows me to see how long it actually took to run the model
+print("MLP neural network training time:", mlp_nn_training_time)
+
 print(classification_report(Y_test, nn_fakeprofiles.predict(X_test))) #classification report showing overall results of the model
+
 
 #MLP neural network confusion matrix
 #adapted from https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ConfusionMatrixDisplay.html#sklearn.metrics.ConfusionMatrixDisplay.from_predictions
