@@ -294,3 +294,12 @@ dnn_probabilities = dnn_model.predict(X_test)
 
 #real 0 and fake 1 prediction conversions
 dnn_predictions = (dnn_probabilities >= 0.5).astype(int).ravel()
+
+#dnn confusion matrix
+#adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
+dnn_confusionMatrix = confusion_matrix(Y_test, dnn_predictions) #creating a confusion matrix using profile labels and my dnn models predictions
+#adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ConfusionMatrixDisplay.html
+ConfusionMatrixDisplay.from_predictions(Y_test, dnn_predictions, display_labels=["real", "fake"])
+plt.title("DNN neural network model confusion matrix:")
+plt.show()
+print("DNN confusion matrix:", dnn_confusionMatrix)
