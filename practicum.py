@@ -321,3 +321,14 @@ dnn_model.save("deep_nn_model.keras")
 file_path = Path('deep_nn_model.keras')
 file_size = file_path.stat().st_size
 print(f"deep file size: {file_size} bytes")
+
+#measuring latency
+#adapted from, https://younsess-elbrag.medium.com/measuring-neural-network-performance-latency-and-throughput-on-gpu-5d54657871f0
+#adspted from, https://docs.python.org/3/library/time.html
+#reference, https://docs.python.org/3/library/timeit.html
+start_time = time.time() #time recording before training model 
+dnn_model.predict(X_test, verbose=0)
+end_time = time.time()
+dnn_latency = end_time - start_time
+print("DNN model latency:", dnn_latency) 
+
