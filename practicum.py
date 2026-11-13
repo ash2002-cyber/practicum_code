@@ -78,6 +78,7 @@ scaler.fit(X_train) #fitting only the training dataset, mean and standard deviat
 X_train = scaler.transform(X_train) #applying transform to the traiining dataset
 X_test = scaler.transform(X_test) #applying tranform to the testing dataset
 
+#################################
 #creating first neural network model, MLP
 #reference, https://realpython.com/python-ai-neural-network/
 #reference, https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPClassifier.html
@@ -136,6 +137,7 @@ end_time = time.time() #end time of the model, monitoring this after making a pr
 latency = end_time - start_time #working how long it took to process the profiles  
 print(f"Latency:", latency) 
 
+######################################
 #starting autoencoder neural network model
 print("Autoencoder Neural Network Model")
 #adapted from https://www.tensorflow.org/tutorials/generative/autoencoder
@@ -257,6 +259,7 @@ file_path = Path('autoencoder_nn_model.keras')
 file_size = file_path.stat().st_size
 print(f"autoencoder file size: {file_size} bytes")
 
+###############################################
 #deep neural network (DNN) model
 print("deep neural network (DNN) model:")
 
