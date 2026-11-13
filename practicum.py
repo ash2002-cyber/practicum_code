@@ -303,3 +303,21 @@ ConfusionMatrixDisplay.from_predictions(Y_test, dnn_predictions, display_labels=
 plt.title("DNN neural network model confusion matrix:")
 plt.show()
 print("DNN confusion matrix:", dnn_confusionMatrix)
+
+#adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html
+#printing the accuracy of my DNN neural network by the F1 score, recall, and percision 
+print("classification report for deep neural network:\n", classification_report(Y_test, dnn_predictions))
+
+#adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
+tn, fp, fn, tp = dnn_confusionMatrix.ravel()
+#calculating false positive rate
+dnn_fpr = fp / (fp + tn)
+print("deep neural network false positive rate:", dnn_fpr)
+
+#trying to find out the size of my deep neural network model 
+#adapted from, https://numpy.org/devdocs/reference/generated/numpy.save.html
+dnn_model.save("deep_nn_model.keras")
+#adapted from https://www.digitalocean.com/community/tutorials/how-to-get-file-size-in-python
+file_path = Path('deep_nn_model.keras')
+file_size = file_path.stat().st_size
+print(f"deep file size: {file_size} bytes")
