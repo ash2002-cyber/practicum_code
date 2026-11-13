@@ -285,3 +285,12 @@ end_time = time.time() #stopping timer measuring training time
 dnn_training_time = end_time - start_time #calculating training time
 
 print("deep neural network model training time: ", dnn_training_time)
+
+#adapted from, https://keras.io/api/models/model_training_apis/
+#adapted from, https://www.tensorflow.org/tutorials/keras/classification
+#adapted from, https://keras.io/api/metrics/accuracy_metrics/
+#predictions on my dnn model
+dnn_probabilities = dnn_model.predict(X_test)
+
+#real 0 and fake 1 prediction conversions
+dnn_predictions = (dnn_probabilities >= 0.5).astype(int).ravel()
