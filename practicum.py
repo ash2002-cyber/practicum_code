@@ -33,10 +33,12 @@ print(df)
 df.head() #first 5 records from 0-4 and last 5 records
 #starting preprocessing and cleaning the dataset
 #reference for pre-processing and cleaning the dataset, https://www.geeksforgeeks.org/data-analysis/data-preprocessing-machine-learning-python/
-df.duplicated()
+print("sum of duplicates", df.duplicated().sum()) #checking for duplicate records
+#df = df.drop_duplicates() #removing any duplicate records, not needed theres none
 
-df.info() #prints all the columns and lists the number of non-null values
-print(df.isnull().sum()) #prints the columns with the count of non-null values
+df.info() #prints all the columns and lists the number of null values
+print("null values", df.isnull().sum()) #prints the columns with the count of null values
+#df = df.dropna() #removes null values, reference, https://www.w3schools.com/python/pandas/pandas_cleaning_empty_cells.asp
 
 #the links below i used to help me with the feature selection part of my project
 #https://pandas.pydata.org/docs/getting_started/intro_tutorials/03_subset_data.html
