@@ -53,8 +53,8 @@ print(X)
 
 #setting the target variable as is_fake 
 Y = df['is_fake'].astype(int) #setting the target variable as is_fake and converting it to integer type
-
-print(Y.value_counts()) #counting how many true or false values are in the target variable Y(is_fake)
+#class distribution analysis
+print("How many real or fake profiles are in my dataset:", Y.value_counts()) #counting how many true or false values are in the target variable Y(is_fake)
 
 #used the following link to be able to convert true or false to the values 0 and 1, using astype(int), https://www.geeksforgeeks.org/python/map-true-false-to-1-0-in-a-pandas-dataframe/
 #Boolean Encoding the features i have choosen from ym dataset and assigned to the variabke X
@@ -85,7 +85,7 @@ X_test = scaler.transform(X_test) #applying tranform to the testing dataset
 #reference, https://realpython.com/python-ai-neural-network/
 #reference, https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPClassifier.html
 print("MLP Neural Network Model")
-nn_fakeprofiles = MLPClassifier(hidden_layer_sizes=(64, 32), max_iter=300, random_state=42, early_stopping=True)
+nn_fakeprofiles = MLPClassifier(hidden_layer_sizes=(64, 32), activation='relu', max_iter=300, random_state=42, early_stopping=True)
 
 #measuring the models training time
 #reference, https://docs.python.org/3/library/time.html
