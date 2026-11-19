@@ -302,6 +302,17 @@ tflite_model = converter.convert() #converting my dnn model
 with open("dnn_quant_converted_model.tflite", "wb") as f:
     f.write(tflite_model)
 
+#loading my quantinised dnn model 
+#need to check if quantisation affected my dnn models accuracy
+interpreter = tf.lite.Interpreter("dnn_quant_converted_model.tflite")
+interpreter.allocate_tensors() #allocating memory before executing
+
+#getting input and output details from my dnn quantisatised model
+output = interpreter.get_output_details()
+input = interpreter.get_input_details()
+print("output details:", output)
+print("input details", input)
+
 #adapted from, https://keras.io/api/models/model_training_apis/
 #adapted from, https://www.tensorflow.org/tutorials/keras/classification
 #adapted from, https://keras.io/api/metrics/accuracy_metrics/
