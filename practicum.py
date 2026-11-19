@@ -291,6 +291,17 @@ dnn_training_time = end_time - start_time #calculating training time
 
 print("deep neural network model training time: ", dnn_training_time)
 
+#########quantisation##########
+#my trained dnn model is being converted to tensorflow lite
+#reference, pdf from moodle module machine learning and ai
+converter = tf.lite.TFLiteConverter.from_keras_model(dnn_model)
+
+#reducing my models size from 32 bit float to a 8 bit float
+converter.optimizations = [tf.lite.Optimize.OPTIMIZE_FOR_SIZE]
+tflite_model = converter.convert() #converting my dnn model
+with open("dnn_quant_converted_model_tflite", "wb") as f:
+    f.write(tflite_model)
+
 #adapted from, https://keras.io/api/models/model_training_apis/
 #adapted from, https://www.tensorflow.org/tutorials/keras/classification
 #adapted from, https://keras.io/api/metrics/accuracy_metrics/
