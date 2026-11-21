@@ -376,6 +376,10 @@ with open(float_file, 'wb') as f:
 print("Float model in Mb:", os.path.getsize(float_file) / float(2**20))
 print("Quantized model in Mb:", os.path.getsize(quant_file) / float(2**20))
 
+#seeing how many times smaller my quantised model is compared to the original dnn model
+#reference, https://www.tensorflow.org/tutorials/optimization/compression#regularization_effect_and_size%E2%80%93accuracy_trade-off
+print(f"compressed file vs original ratio: {(os.path.getsize(float_file) / os.path.getsize(quant_file)):0.2f}x")
+
 #adapted from, https://keras.io/api/models/model_training_apis/
 #adapted from, https://www.tensorflow.org/tutorials/keras/classification
 #adapted from, https://keras.io/api/metrics/accuracy_metrics/
