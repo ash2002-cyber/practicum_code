@@ -351,6 +351,13 @@ plt.title("Quantinised DNN neural network model confusion matrix:")
 plt.show()
 print("confusion model for my quantinised DNN model:", quant_dnn_cm)
 
+#classification for my quantised dnn model
+#adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html
+#printing the accuracy of my DNN neural network by the F1 score, recall, and percision 
+print("classification report for my quantised deep neural network:\n", classification_report(Y_test, quant_predictions))
+
+
+
 
 #adapted from, https://keras.io/api/models/model_training_apis/
 #adapted from, https://www.tensorflow.org/tutorials/keras/classification
