@@ -22,7 +22,8 @@ import psutil
 import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras import layers, Model 
-
+import tempfile
+import os
 
 #refernce for reading in csv code, https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/
 #reference for encoding line, https://docs.python.org/3/library/csv.html
@@ -356,8 +357,24 @@ print("confusion model for my quantinised DNN model:", quant_dnn_cm)
 #printing the accuracy of my DNN neural network by the F1 score, recall, and percision 
 print("classification report for my quantised deep neural network:\n", classification_report(Y_test, quant_predictions))
 
+#creating a float
+#reference, https://www.tensorflow.org/model_optimization/guide/quantization/training_example#setup
+float_converter = tf.lite.TFLiteConverter.from_keras_model(dnn_model)
+float_tflite_model = float_converter.convert()
 
+#creating temp files 
+# Measure sizes of models.
+_, float_file = tempfile.mkstemp('.tflite')
+_, quant_file = tempfile.mkstemp('.tflite')
 
+with open(quant_file, 'wb') as f:
+  f.write(tflite_model)
+
+with open(float_file, 'wb') as f:
+  f.write(float_tflite_model)
+
+print("Float model in Mb:", os.path.getsize(float_file) / float(2**20))
+print("Quantized model in Mb:", os.path.getsize(quant_file) / float(2**20))
 
 #adapted from, https://keras.io/api/models/model_training_apis/
 #adapted from, https://www.tensorflow.org/tutorials/keras/classification
