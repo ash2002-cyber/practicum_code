@@ -302,6 +302,7 @@ tflite_model = converter.convert() #converting my dnn model
 with open("dnn_quant_converted_model.tflite", "wb") as f:
     f.write(tflite_model)
 
+#refernce, https://www.tensorflow.org/api_docs/python/tf/lite/Interpreter?version=stable#get_input_details
 #loading my quantinised dnn model 
 #need to check if quantisation affected my dnn models accuracy
 interpreter = tf.lite.Interpreter("dnn_quant_converted_model.tflite")
@@ -310,8 +311,33 @@ interpreter.allocate_tensors() #allocating memory before executing
 #getting input and output details from my dnn quantisatised model
 output = interpreter.get_output_details()
 input = interpreter.get_input_details()
-print("output details:", output)
+print("output details:", output) #i wanted to see the output and input details
 print("input details", input)
+#creating test
+input_data = tf.constant(X_test[:1], dtype=tf.float32)
+interpreter.set_tensor(input[0]['index'], input_data)
+interpreter.invoke()
+predictions = interpreter.get_tensor(output[0]['index']) #reference, https://medium.com/@abhiiishekyadav/quantization-of-keras-model-with-tensorflow-5cfb0843b33d
+print("quantinised dnn model prediction:", predictions)
+
+#testing quantinised model accuracy
+#adapted from, https://www.tensorflow.org/model_optimization/guide/quantization/training_example?_gl=1*1b8qp30*_up*MQ..*_ga*MTczNzcyMzU1NC4xNzk1MjY1MjQ1*_ga_W0YLR4190T*czE3OTUyNjUyNDQkbzEkZzAkdDE3OTUyNjUyNDQkajYwJGwwJGgw#train_and_evaluate_the_model_against_baseline
+predictions= [] 
+
+for i, test_profile in enumerate(X_test):
+    #adding batch dimensions and converting to float32
+    test_profile = np.expand_dims(test_profile, axis=0).astype(np.float32)
+
+    #my models input data format
+    interpreter.set_tensor(input[0]['index'], test_profile)
+    interpreter.invoke() #run inference
+
+    prediction = interpreter.get_tensor(output[0]['index'])
+    predictions.append(prediction[0][0])
+
+predictions = np.array(predictions)
+print("quantinised DNN model predictions:", len(predictions))
+
 
 #adapted from, https://keras.io/api/models/model_training_apis/
 #adapted from, https://www.tensorflow.org/tutorials/keras/classification
