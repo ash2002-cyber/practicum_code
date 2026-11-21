@@ -338,6 +338,19 @@ for i, test_profile in enumerate(X_test):
 predictions = np.array(predictions)
 print("quantinised DNN model predictions:", len(predictions))
 
+#quantinised dnn confusion matrix
+#adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
+#adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ConfusionMatrixDisplay.html
+
+#quantinised dnn confusion matrix
+quant_predictions = (predictions >= 0.5).astype(int) #below 0.5 is real(0) and aboce 0.5 is fake(1)
+quant_dnn_cm = confusion_matrix(Y_test, quant_predictions)
+#confusion matrix
+ConfusionMatrixDisplay.from_predictions(Y_test, quant_predictions, display_labels=["real", "fake"])
+plt.title("Quantinised DNN neural network model confusion matrix:")
+plt.show()
+print("confusion model for my quantinised DNN model:", quant_dnn_cm)
+
 
 #adapted from, https://keras.io/api/models/model_training_apis/
 #adapted from, https://www.tensorflow.org/tutorials/keras/classification
