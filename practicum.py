@@ -81,6 +81,16 @@ scaler.fit(X_train) #fitting only the training dataset, mean and standard deviat
 X_train = scaler.transform(X_train) #applying transform to the traiining dataset
 X_test = scaler.transform(X_test) #applying tranform to the testing dataset
 
+#transfering test profiles to my raspberry pi for my forensic investigation
+#reference, https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html
+#reference, https://statisticsglobe.com/write-pandas-dataframe-csv-file-python
+#refernce, https://pandas.pydata.org/pandas-docs/version/2.2/reference/api/pandas.DataFrame.to_csv.html
+test_profile = pd.DataFrame(X_test, columns=features) #this line creates a dataframe that has my testing features (the 20% reserved for testing) which i have scaled
+test_profile["orig_index"] = Y_test.index.to_numpy() #keeping an original copy of the dataset for my forensic investigation
+test_profile["is_fake"] = Y_test.to_numpy() #profile classifications
+test_profile.to_csv("test_profiles_raspberrypi.csv", index=False) #transferring my test dataset to my raspberry pi
+print("transfer of test data successful")
+
 #################################
 #creating first neural network model, MLP
 #reference, https://realpython.com/python-ai-neural-network/
