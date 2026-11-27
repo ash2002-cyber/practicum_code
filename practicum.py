@@ -48,19 +48,19 @@ print("null values", user_data.isnull().sum()) #prints the columns with the coun
 features = ['account_age_days', 'profile_completeness', 'followers_count', 'following_count', 'posts_count', 'is_private', 'is_verified', 'profile_picture', 'profile_banner', 'has_bio', 'has_website', 'has_location']
 print(features) #printing the features selected for the dataset
 
-X = user_data[features] #selecting the features for the dataset
+X =user_data[features] #selecting the features for the dataset
 
 print(X)
 
 #setting the target variable as is_fake 
-Y = user_data['is_fake'].astype(int) #setting the target variable as is_fake and converting it to integer type
+y =user_data['is_fake'].astype(int) #setting the target variable as is_fake and converting it to integer type
 #class distribution analysis
-print("How many real or fake profiles are in my dataset:", Y.value_counts()) #counting how many true or false values are in the target variable Y(is_fake)
+print("How many real or fake profiles are in my dataset:", y.value_counts()) #counting how many true or false values are in the target variable Y(is_fake)
 
 #used the following link to be able to convert true or false to the values 0 and 1, using astype(int), https://www.geeksforgeeks.org/python/map-true-false-to-1-0-in-a-pandas-dataframe/
 #Boolean Encoding the features i have choosen from ym dataset and assigned to the variabke X
 #reference: https://www.geeksforgeeks.org/python/python-pandas-dataframe-copy-function/
-X = user_data[features].copy() #making a copy of my features dataset here before encoding the booleans 
+X =user_data[features].copy() #making a copy of my features dataset here before encoding the booleans 
 x_booleans = X.select_dtypes(include="bool").columns #using this to find columns containing boolean values, used the following resource to complete this, https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.select_dtypes.html
 X[x_booleans] = X[x_booleans].astype(int) #converted only yht columns containing boolean values to int values that being of 0 for false and 1 for true, used the following resource to complete this, https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.astype.html
 print("this is working", X)
@@ -68,7 +68,7 @@ print("this is working", X)
 #train, test and validation split of the features dataset
 #code reference for straify = Y, https://realpython.com/train-test-split-python-data/
 #created 80%training and 20% testing within my dataset. 
-X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.20, random_state=42, stratify=Y) #splitting the dataset into 80% training and 20% testing
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.20, random_state=42, stratify=y) #splitting the dataset into 80% training and 20% testing
 
 print("Testing dataset is split into 80% training anf 20% testing")
 print(X_train.shape)
@@ -86,8 +86,8 @@ X_test = scaler.transform(X_test) #applying tranform to the testing dataset
 #reference, https://statisticsglobe.com/write-pandas-dataframe-csv-file-python
 #refernce, https://pandas.pydata.org/pandas-docs/version/2.2/reference/api/pandas.DataFrame.to_csv.html
 #test_profile = pd.DataFrame(X_test, columns=features) #this line creates a dataframe that has my testing features (the 20% reserved for testing) which i have scaled
-#test_profile["orig_index"] = Y_test.index.to_numpy() #keeping an original copy of the dataset for my forensic investigation
-#test_profile["is_fake"] = Y_test.to_numpy() #profile classifications
+#test_profile["orig_index"] = y_test.index.to_numpy() #keeping an original copy of the dataset for my forensic investigation
+#test_profile["is_fake"] = y_test.to_numpy() #profile classifications
 #test_profile.to_csv("test_profiles_raspberrypi.csv", index=False) #transferring my test dataset to my raspberry pi
 #print("transfer of test data successful")
 
@@ -103,19 +103,19 @@ nn_fakeprofiles = MLPClassifier(hidden_layer_sizes=(64, 32), activation='relu', 
 #reference, https://docs.python.org/3/library/timeit.html
 start_time = time.time() #starting timer before my mlp neural network runs
 
-nn_fakeprofiles.fit(X_train, Y_train) #training the neural network
+nn_fakeprofiles.fit(X_train, y_train) #training the neural network
 
 end_time = time.time() #ending timer so i can tell how long it takes to run mlp neural network
 mlp_nn_training_time = end_time - start_time #allows me to see how long it actually took to run the model
 print("MLP neural network training time:", mlp_nn_training_time)
 
-print(classification_report(Y_test, nn_fakeprofiles.predict(X_test))) #classification report showing overall results of the model
+print(classification_report(y_test, nn_fakeprofiles.predict(X_test))) #classification report showing overall results of the model
 
 
 #MLP neural network confusion matrix
 #adapted from https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ConfusionMatrixDisplay.html#sklearn.metrics.ConfusionMatrixDisplay.from_predictions
 Y_pred = nn_fakeprofiles.predict(X_test) #line 77 already trains the model, creating the confusion matrix below and added labels
-ConfusionMatrixDisplay.from_predictions(Y_test, Y_pred, display_labels=["real", "fake"])
+ConfusionMatrixDisplay.from_predictions(y_test, Y_pred, display_labels=["real", "fake"])
 plt.title("MLP neural network confusion matrix")
 plt.show()
 
@@ -124,7 +124,7 @@ plt.show()
 #i prefer this way as the values are easier to read as they are directly beside their headings
 #adapted from https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
 #adapted from https://www.geeksforgeeks.org/machine-learning/false-positive-rate/
-tn, fp, fn, tp = confusion_matrix(Y_test, Y_pred).ravel().tolist()
+tn, fp, fn, tp = confusion_matrix(y_test, Y_pred).ravel().tolist()
 (tn, fp, fn, tp)
 print("True Negatives:", tn, "False Positives:", fp, "False Negatives:", fn, "True Positives:", tp)
 fpr = fp / (fp + tn)
@@ -156,7 +156,7 @@ print("Autoencoder Neural Network Model")
 #adapted from https://www.tensorflow.org/tutorials/generative/autoencoder
 
 #reference from https://pandas.pydata.org/docs/reference/api/pandas.Series.to_numpy.html
-train_labels = (Y_train == 0).to_numpy()  #labels for real profiles and changes it to an array
+train_labels = (y_train == 0).to_numpy()  #labels for real profiles and changes it to an array
 
 X_train_labels = X_train[train_labels] #selecting real profiles 
 
@@ -246,9 +246,9 @@ print("autoencoder neural network model latency:", latency)
 
 #autoencoder confusion matrix 
 #adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
-aenn_confusionMatrix = confusion_matrix(Y_test, aenn_predictions) #creating a confusion matrix using profile labels and my autoencoder models predictions
+aenn_confusionMatrix = confusion_matrix(y_test, aenn_predictions) #creating a confusion matrix using profile labels and my autoencoder models predictions
 #adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ConfusionMatrixDisplay.html
-ConfusionMatrixDisplay.from_predictions(Y_test, aenn_predictions, display_labels=["real", "fake"])
+ConfusionMatrixDisplay.from_predictions(y_test, aenn_predictions, display_labels=["real", "fake"])
 plt.title("autoencoder neural network model confusion matrix:")
 plt.show()
 print("autoencoder confusion matrix:", aenn_confusionMatrix)
@@ -256,7 +256,7 @@ print("autoencoder confusion matrix:", aenn_confusionMatrix)
 
 #adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html
 #printing the accuracy of my autoencoder neural network by the F1 score, recall, and percision 
-print("classification report for autoencoder neural network:\n", classification_report(Y_test, aenn_predictions))
+print("classification report for autoencoder neural network:\n", classification_report(y_test, aenn_predictions))
 
 #adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
 tn, fp, fn, tp = aenn_confusionMatrix.ravel()
@@ -294,7 +294,7 @@ dnn_model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accura
 start_time = time.time()
 
 #adapted from, https://keras.io/api/models/model_training_apis/
-dnn_history = dnn_model.fit(X_train, Y_train, epochs=20, batch_size=32, validation_split=0.2, verbose=1)
+dnn_history = dnn_model.fit(X_train, y_train, epochs=20, batch_size=32, validation_split=0.2, verbose=1)
 
 end_time = time.time() #stopping timer measuring training time 
 
@@ -355,9 +355,9 @@ print("quantinised DNN model predictions:", len(predictions))
 
 #quantinised dnn confusion matrix
 quant_predictions = (predictions >= 0.5).astype(int) #below 0.5 is real(0) and aboce 0.5 is fake(1)
-quant_dnn_cm = confusion_matrix(Y_test, quant_predictions)
+quant_dnn_cm = confusion_matrix(y_test, quant_predictions)
 #confusion matrix
-ConfusionMatrixDisplay.from_predictions(Y_test, quant_predictions, display_labels=["real", "fake"])
+ConfusionMatrixDisplay.from_predictions(y_test, quant_predictions, display_labels=["real", "fake"])
 plt.title("Quantinised DNN neural network model confusion matrix:")
 plt.show()
 print("confusion model for my quantinised DNN model:", quant_dnn_cm)
@@ -365,7 +365,7 @@ print("confusion model for my quantinised DNN model:", quant_dnn_cm)
 #classification for my quantised dnn model
 #adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html
 #printing the accuracy of my DNN neural network by the F1 score, recall, and percision 
-print("classification report for my quantised deep neural network:\n", classification_report(Y_test, quant_predictions))
+print("classification report for my quantised deep neural network:\n", classification_report(y_test, quant_predictions))
 
 #creating a float
 #reference, https://www.tensorflow.org/model_optimization/guide/quantization/training_example#setup
@@ -401,16 +401,16 @@ dnn_predictions = (dnn_probabilities >= 0.5).astype(int).ravel()
 
 #dnn confusion matrix
 #adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
-dnn_confusionMatrix = confusion_matrix(Y_test, dnn_predictions) #creating a confusion matrix using profile labels and my dnn models predictions
+dnn_confusionMatrix = confusion_matrix(y_test, dnn_predictions) #creating a confusion matrix using profile labels and my dnn models predictions
 #adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ConfusionMatrixDisplay.html
-ConfusionMatrixDisplay.from_predictions(Y_test, dnn_predictions, display_labels=["real", "fake"])
+ConfusionMatrixDisplay.from_predictions(y_test, dnn_predictions, display_labels=["real", "fake"])
 plt.title("DNN neural network model confusion matrix:")
 plt.show()
 print("DNN confusion matrix:", dnn_confusionMatrix)
 
 #adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html
 #printing the accuracy of my DNN neural network by the F1 score, recall, and percision 
-print("classification report for deep neural network:\n", classification_report(Y_test, dnn_predictions))
+print("classification report for deep neural network:\n", classification_report(y_test, dnn_predictions))
 
 #adapted from, https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
 tn, fp, fn, tp = dnn_confusionMatrix.ravel()
