@@ -28,18 +28,18 @@ import os
 #refernce for reading in csv code, https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/
 #reference for encoding line, https://docs.python.org/3/library/csv.html
 #reading in csv file with user profiles, encoding is latin-1 to avoid errors with special characters
-df = pd.read_csv('raw_user_profiles.csv', encoding='latin-1')
+user_data = pd.read_csv('raw_user_profiles.csv', encoding='latin-1')
 
-print(df)
-df.head() #first 5 records from 0-4 and last 5 records
+print(user_data)
+user_data.head() #first 5 records from 0-4 and last 5 records
 #starting preprocessing and cleaning the dataset
 #reference for pre-processing and cleaning the dataset, https://www.geeksforgeeks.org/data-analysis/data-preprocessing-machine-learning-python/
-print("sum of duplicates", df.duplicated().sum()) #checking for duplicate records
-#df = df.drop_duplicates() #removing any duplicate records, not needed theres none
+print("sum of duplicates", user_data.duplicated().sum()) #checking for duplicate records
+#user_data = user_data.drop_duplicates() #removing any duplicate records, not needed theres none
 
-df.info() #prints all the columns and lists the number of null values
-print("null values", df.isnull().sum()) #prints the columns with the count of null values
-#df = df.dropna() #removes null values, reference, https://www.w3schools.com/python/pandas/pandas_cleaning_empty_cells.asp
+user_data.info() #prints all the columns and lists the number of null values
+print("null values", user_data.isnull().sum()) #prints the columns with the count of null values
+#user_data = user_data.dropna() #removes null values, reference, https://www.w3schools.com/python/pandas/pandas_cleaning_empty_cells.asp
 
 #the links below i used to help me with the feature selection part of my project
 #https://pandas.pydata.org/docs/getting_started/intro_tutorials/03_subset_data.html
@@ -48,19 +48,19 @@ print("null values", df.isnull().sum()) #prints the columns with the count of nu
 features = ['account_age_days', 'profile_completeness', 'followers_count', 'following_count', 'posts_count', 'is_private', 'is_verified', 'profile_picture', 'profile_banner', 'has_bio', 'has_website', 'has_location']
 print(features) #printing the features selected for the dataset
 
-X = df[features] #selecting the features for the dataset
+X = user_data[features] #selecting the features for the dataset
 
 print(X)
 
 #setting the target variable as is_fake 
-Y = df['is_fake'].astype(int) #setting the target variable as is_fake and converting it to integer type
+Y = user_data['is_fake'].astype(int) #setting the target variable as is_fake and converting it to integer type
 #class distribution analysis
 print("How many real or fake profiles are in my dataset:", Y.value_counts()) #counting how many true or false values are in the target variable Y(is_fake)
 
 #used the following link to be able to convert true or false to the values 0 and 1, using astype(int), https://www.geeksforgeeks.org/python/map-true-false-to-1-0-in-a-pandas-dataframe/
 #Boolean Encoding the features i have choosen from ym dataset and assigned to the variabke X
 #reference: https://www.geeksforgeeks.org/python/python-pandas-dataframe-copy-function/
-X = df[features].copy() #making a copy of my features dataset here before encoding the booleans 
+X = user_data[features].copy() #making a copy of my features dataset here before encoding the booleans 
 x_booleans = X.select_dtypes(include="bool").columns #using this to find columns containing boolean values, used the following resource to complete this, https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.select_dtypes.html
 X[x_booleans] = X[x_booleans].astype(int) #converted only yht columns containing boolean values to int values that being of 0 for false and 1 for true, used the following resource to complete this, https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.astype.html
 print("this is working", X)
@@ -85,11 +85,11 @@ X_test = scaler.transform(X_test) #applying tranform to the testing dataset
 #reference, https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html
 #reference, https://statisticsglobe.com/write-pandas-dataframe-csv-file-python
 #refernce, https://pandas.pydata.org/pandas-docs/version/2.2/reference/api/pandas.DataFrame.to_csv.html
-test_profile = pd.DataFrame(X_test, columns=features) #this line creates a dataframe that has my testing features (the 20% reserved for testing) which i have scaled
-test_profile["orig_index"] = Y_test.index.to_numpy() #keeping an original copy of the dataset for my forensic investigation
-test_profile["is_fake"] = Y_test.to_numpy() #profile classifications
-test_profile.to_csv("test_profiles_raspberrypi.csv", index=False) #transferring my test dataset to my raspberry pi
-print("transfer of test data successful")
+#test_profile = pd.DataFrame(X_test, columns=features) #this line creates a dataframe that has my testing features (the 20% reserved for testing) which i have scaled
+#test_profile["orig_index"] = Y_test.index.to_numpy() #keeping an original copy of the dataset for my forensic investigation
+#test_profile["is_fake"] = Y_test.to_numpy() #profile classifications
+#test_profile.to_csv("test_profiles_raspberrypi.csv", index=False) #transferring my test dataset to my raspberry pi
+#print("transfer of test data successful")
 
 #################################
 #creating first neural network model, MLP
@@ -304,7 +304,7 @@ print("deep neural network model training time: ", dnn_training_time)
 
 #########quantisation##########
 #my trained dnn model is being converted to tensorflow lite
-#reference, pdf from moodle module machine learning and ai
+#reference, puser_data from moodle module machine learning and ai
 converter = tf.lite.TFLiteConverter.from_keras_model(dnn_model)
 
 #reducing my models size (weights) from 32 bit floating point to a 8 bit int
