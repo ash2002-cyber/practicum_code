@@ -25,6 +25,9 @@ from tensorflow.keras import layers, Model
 import tempfile
 import os
 
+#the reference below was studied to help me with my project, it was a great resource for me to learn about machine learning and neural networks and I used it from my machine learning module
+#O'Reilly, A. G. (2026). Moodle. Retrieved from Hands-on Machine Learning with Scikit-learn, Keras and TensorFlow: file:///C:/Users/aisli/Downloads/Hands-On_Machine_Learning_with_Scikit-Learn-Keras-and-TensorFlow-2nd-Edition-Aurelien-Geron.pdf
+
 #refernce for reading in csv code, https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/
 #reference for encoding line, https://docs.python.org/3/library/csv.html
 #reading in csv file with user profiles, encoding is latin-1 to avoid errors with special characters
